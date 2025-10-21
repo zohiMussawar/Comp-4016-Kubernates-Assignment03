@@ -1,0 +1,11 @@
+{
+  "name": "assignment3-probe",
+  "version": "1.0.0",
+  "description": "Probe service for readinessProbe in Assignment 3",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "zohimuss",
+  "license": "MIT"
+}

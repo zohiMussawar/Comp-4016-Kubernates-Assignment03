@@ -1,0 +1,70 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: main-headless
+  namespace: zohimuss
+spec:
+  clusterIP: None
+  selector:
+    app: assignment3-main
+  ports:
+    - port: 30000
+      name: http
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: assignment3-main
+  namespace: zohimuss
+spec:
+  serviceName: "main-headless"
+  replicas: 1
+  selector:
+    matchLabels:
+      app: assignment3-main
+  template:
+    metadata:
+      labels:
+        app: assignment3-main
+    spec:
+      containers:
+        - name: main
+          image: yourdockerhub/assignment3-main:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 30000
+              name: http
+            - containerPort: 8080
+              name: busy
+            # Note: the readiness probe will exec curl to the probe service
+          readinessProbe:
+            exec:
+              command:
+                - /bin/sh
+                - -c
+                - >
+                  # call the probe service in namespace 'probe' via DNS; you can also use cluster DNS
+                  curl -sSf http://assignment3-probe.probe.svc.cluster.local:30010/isAlive || exit 1
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "128Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
+          volumeMounts:
+            - name: data
+              mountPath: /data
+      # Important: if you use imagePullSecrets, add them here.
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 1Gi
+        storageClassName: standard

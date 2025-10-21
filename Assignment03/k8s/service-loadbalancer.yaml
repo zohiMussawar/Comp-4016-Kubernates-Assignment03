@@ -1,0 +1,14 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: main-loadbalancer
+  namespace: zohimuss
+spec:
+  type: LoadBalancer
+  selector:
+    app: assignment3-main
+  ports:
+    - port: 30000
+      targetPort: 30000
+      protocol: TCP
+      name: http

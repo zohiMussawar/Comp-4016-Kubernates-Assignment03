@@ -1,0 +1,11 @@
+{
+  "name": "assignment3-main",
+  "version": "1.0.0",
+  "description": "Main application for Assignment 3 - Networking and Persistence",
+  "main": "app.js",
+  "scripts": {
+    "start": "node app.js"
+  },
+  "author": "zohimuss",
+  "license": "MIT"
+}

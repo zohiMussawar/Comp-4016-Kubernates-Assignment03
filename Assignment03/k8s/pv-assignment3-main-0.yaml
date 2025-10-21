@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: PersistentVolume
+metadata:
+  name: pv-assignment3-main-0
+spec:
+  capacity:
+    storage: 1Gi
+  accessModes:
+    - ReadWriteOnce
+  storageClassName: standard
+  hostPath:
+    path: C:/Users/zujaj/OneDrive/Documents/Comp4016-Kubernates/Week0301/Assignment03/k8s/assignment3-main-0
